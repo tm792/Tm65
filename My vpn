@@ -1,0 +1,18 @@
+export default {
+  async fetch(request) {
+
+    const uuid = "UUID-خودت";
+
+    return new Response(`
+vless://${uuid}@your-worker.your-subdomain.workers.dev:443
+?encryption=none
+&security=tls
+&type=ws
+&host=your-worker.your-subdomain.workers.dev
+&path=%2Fvless
+#Free-VLESS
+`.replace(/\n/g,''), {
+      headers: { "content-type": "text/plain" }
+    });
+  }
+}
